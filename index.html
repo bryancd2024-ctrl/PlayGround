@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#071a1b">
+  <title>VALE — Onde o mundo respira</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="game" aria-label="Jogo Vale">
+    <canvas id="world"></canvas>
+    <div class="vignette"></div><div class="grain"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Vale"><span class="brand-mark">V</span><span>VALE<small>FRONTEIRA VIVA</small></span></a>
+      <div class="world-status"><i class="live-dot"></i><span>VALE ABERTO</span><b>•</b><span class="mono">SESSÃO 08</span></div>
+      <div class="top-actions"><button class="icon-btn" id="mapBtn" aria-label="Mapa">⌖</button><button class="icon-btn" id="settingsBtn" aria-label="Configurações">⚙</button><button class="profile" id="profileBtn"><span class="avatar">L</span><span>Lia<small>EXPLORADORA</small></span><span class="online-dot"></span></button></div>
+    </header>
+    <section class="location"><span class="eyebrow"><i></i> ARQUIPÉLAGO DE AURORA</span><h1>O vale <em>desperta.</em></h1><p id="locationText">Costa dos Sussurros <span>·</span> 06:42</p></section>
+    <div class="objective"><div class="objective-icon">✳</div><div><span class="eyebrow">RUMO À DESCOBERTA <span class="quest-step">01 / 04</span></span><strong>O chamado da maré</strong><small>Encontre a torre de sinalização na costa.</small><div class="progress"><i id="questProgress"></i></div></div><button id="questBtn" class="arrow-btn">↗</button></div>
+    <div class="coordinates mono"><span id="coords">24° 18′ S&nbsp; / &nbsp;46° 38′ W</span><span>ALT. 042 M</span></div>
+    <aside class="right-rail"><button class="rail-btn active" data-panel="explore"><span>⌁</span><small>JORNADA</small></button><button class="rail-btn" data-panel="friends"><span>♧</span><small>GRUPO <i class="rail-count">2</i></small></button><button class="rail-btn" data-panel="chat"><span>▤</span><small>CONVERSA</small><i class="unread"></i></button><button class="rail-btn" data-panel="journal"><span>◈</span><small>DIÁRIO</small></button></aside>
+    <section id="socialPanel" class="social-panel hidden"></section>
+    <div class="event-toast" id="eventToast"><span>✧</span><div><b>Um novo rastro</b><small>Algo brilhou entre as árvores.</small></div><button id="toastClose">×</button></div>
+    <div class="bottom-left"><div class="weather"><span id="weatherIcon">☀</span><div><b id="weatherName">Céu limpo</b><small>21° <i>·</i> Brisa leve</small></div></div><button class="sound-btn" id="soundBtn" aria-label="Som">♫</button></div>
+    <div class="bottom-center"><div class="control-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>MOVER</span></div><div class="control-hint"><kbd>SHIFT</kbd><span>CORRER</span></div><div class="control-hint"><kbd>SPACE</kbd><span>SALTAR</span></div><div class="control-hint"><kbd>E</kbd><span>INTERAGIR</span></div></div>
+    <div class="bottom-right"><div class="compass"><span>N</span><i>◆</i><span>S</span></div><div class="nearby"><i class="live-dot"></i><span><b>2 exploradores</b><small>perto de você</small></span><button id="nearbyBtn">↗</button></div></div>
+    <div id="interaction" class="interaction hidden"><kbd>E</kbd><span>INVESTIGAR O SINAL</span></div>
+    <div class="mobile-controls"><div class="joystick" id="joystick"><div class="joy-knob" id="joyKnob"></div></div><div class="mobile-actions"><button id="mobileInteract">E</button><button id="mobileJump">↑</button></div></div>
+    <div class="panel-backdrop hidden" id="backdrop"></div>
+    <section class="modal hidden" id="modal"></section>
+    <div class="loading" id="loading"><div class="loading-brand"><span class="brand-mark">V</span> VALE</div><div class="load-line"><i></i></div><small>O MUNDO ESTÁ ACORDANDO</small></div>
+    <div class="toast-message" id="toastMessage"></div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
